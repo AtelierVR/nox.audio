@@ -10,6 +10,7 @@
         "Nox.Settings",
         "Nox.CCK.Settings",
         "Nox.UI",
+        "Nox.CCK.UI",
         "Nox.CCK.Audio"
     ],
     "includePlatforms": [],

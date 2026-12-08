@@ -35,15 +35,17 @@ namespace Nox.Audio.Runtime {
 			MicrophoneManager = new MicrophoneManager();
 			ChannelManager    = new ChannelManager();
 
-			// Preload the native opus library (required by OpusEncoder / OpusDecoder)
+#if UNITY_WEBGL
+			CoreAPI.LoggerAPI.Log("Native audio libraries are unavailable on WebGL; using the managed codec.");
+#else
 			api.LibAPI.Load("opus");
 
-			// Preload the native RNNoise denoiser (optional — mic still works without it).
 			try {
 				api.LibAPI.Load("rnnoise");
 			} catch (DllNotFoundException) {
 				CoreAPI.LoggerAPI.Log("RNNoise native library not found; noise suppression disabled.");
 			}
+#endif
 
 			_lang = api.AssetAPI.GetAsset<LanguagePack>("lang.asset");
 			LanguageManager.AddPack(_lang);
@@ -106,8 +108,10 @@ namespace Nox.Audio.Runtime {
 			ChannelManager.Dispose();
 			MicrophoneManager.Dispose();
 
+#if !UNITY_WEBGL
 			CoreAPI.LibAPI.Unload("opus");
 			CoreAPI.LibAPI.Unload("rnnoise");
+#endif
 
 			ChannelManager    = null;
 			MicrophoneManager = null;
