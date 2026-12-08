@@ -24,6 +24,17 @@ namespace Nox.Audio.Runtime.Channels {
 		public override int Order
 			=> _channel.Priority;
 
+		protected override bool HasToggle
+			=> true;
+
+		protected override bool ToggleValue
+			=> _channel.IsMuted;
+
+		protected override void OnToggleValueChanged(bool value) {
+			_channel.IsMuted = value;
+			UpdateMuteType();
+		}
+
 		override protected GameObject GetPrefab()
 			=> Main.CoreAPI.AssetAPI.GetAsset<GameObject>("settings:prefabs/volume.prefab");
 

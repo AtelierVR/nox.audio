@@ -21,6 +21,17 @@ namespace Nox.Audio.Runtime {
 		public override int Order
 			=> 40002;
 
+		protected override bool HasToggle
+			=> true;
+
+		protected override bool ToggleValue
+			=> Main.MicrophoneManager.Current.IsMuted;
+
+		protected override void OnToggleValueChanged(bool value) {
+			Main.MicrophoneManager.Current.IsMuted = value;
+			UpdateMuteType();
+		}
+
 		override protected GameObject GetPrefab()
 			=> Main.CoreAPI.AssetAPI.GetAsset<GameObject>("settings:prefabs/volume.prefab");
 

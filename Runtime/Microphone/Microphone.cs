@@ -18,7 +18,7 @@ namespace Nox.Audio.Runtime.Microphone {
 			Name = name;
 			_frequencies = new Vector2(minFrequency, maxFrequency);
 			_usedBy = new List<string>();
-			_settingPath = new[] { "settings", "microphones", name, null };
+			_settingPath = new[] { "settings", "microphones", name ?? string.Empty, null };
 		}
 
 		public string[] UsedBy
